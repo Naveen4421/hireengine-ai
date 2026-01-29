@@ -11,21 +11,76 @@ const InterviewRoom = ({ profile, onFinish }) => {
     const [isAITalking, setIsAITalking] = useState(false);
     const [timeLeft, setTimeLeft] = useState(parseInt(profile.duration) * 60);
     const [interviewEnded, setInterviewEnded] = useState(false);
+    const [cameraPermission, setCameraPermission] = useState('checking');
+
+    // Refs for stable access in closures
     const videoRef = useRef(null);
     const recognitionRef = useRef(null);
     const timerRef = useRef(null);
+    const monitorIntervalRef = useRef(null);
+    const interviewEndedRef = useRef(false); // Track ended state in ref for monitoring loop
 
     const isMountedRef = useRef(true);
+    const hasStartedRef = useRef(false);
 
     useEffect(() => {
         isMountedRef.current = true;
+        let stream = null;
 
         // Initialize Camera
         navigator.mediaDevices.getUserMedia({ video: true, audio: true })
-            .then(stream => {
-                if (videoRef.current) videoRef.current.srcObject = stream;
+            .then(s => {
+                stream = s;
+                if (videoRef.current) {
+                    videoRef.current.srcObject = stream;
+                }
+                setCameraPermission('granted');
+
+                // TRACK MONITORING
+                const videoTrack = stream.getVideoTracks()[0];
+                monitorIntervalRef.current = setInterval(() => {
+                    if (!videoTrack || videoTrack.readyState === 'ended' || !videoTrack.enabled || videoTrack.muted) {
+                        clearInterval(monitorIntervalRef.current);
+                        clearInterval(timerRef.current);
+
+                        if (!interviewEndedRef.current) {
+                            interviewEndedRef.current = true;
+                            // Terminate
+                            if (recognitionRef.current) recognitionRef.current.stop();
+                            setIsListening(false);
+
+                            speak("Camera feed lost. Terminating interview.", () => {
+                                setInterviewEnded(true);
+                                onFinish(manager.generateReport());
+                            });
+                        }
+                    }
+                }, 1000);
+
+                // Start with greeting ONLY after camera is ready
+                if (!hasStartedRef.current) {
+                    hasStartedRef.current = true;
+                    speak(manager.getGreeting(), () => {
+                        handleNextQuestion();
+
+                        // Start Timer
+                        timerRef.current = setInterval(() => {
+                            setTimeLeft(prev => {
+                                if (prev <= 1) {
+                                    clearInterval(timerRef.current);
+                                    endInterview();
+                                    return 0;
+                                }
+                                return prev - 1;
+                            });
+                        }, 1000);
+                    });
+                }
             })
-            .catch(err => console.error("Camera error:", err));
+            .catch(err => {
+                console.error("Camera error:", err);
+                setCameraPermission('denied');
+            });
 
         // Initialize Speech Recognition
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -53,34 +108,19 @@ const InterviewRoom = ({ profile, onFinish }) => {
             };
         }
 
-        // Start with greeting
-        speak(manager.getGreeting(), () => {
-            handleNextQuestion();
-        });
-
-        // Timer Logic
-        timerRef.current = setInterval(() => {
-            setTimeLeft(prev => {
-                if (prev <= 1) {
-                    clearInterval(timerRef.current);
-                    endInterview();
-                    return 0;
-                }
-                return prev - 1;
-            });
-        }, 1000);
-
         return () => {
             isMountedRef.current = false;
             window.speechSynthesis.cancel();
-            if (videoRef.current && videoRef.current.srcObject) {
-                videoRef.current.srcObject.getTracks().forEach(track => track.stop());
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
             }
             if (timerRef.current) clearInterval(timerRef.current);
+            if (monitorIntervalRef.current) clearInterval(monitorIntervalRef.current);
         };
     }, []);
 
     const speak = (text, callback) => {
+        if (!isMountedRef.current) return;
         setIsAITalking(true);
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.onend = () => {
@@ -105,7 +145,8 @@ const InterviewRoom = ({ profile, onFinish }) => {
     };
 
     const endInterview = () => {
-        if (interviewEnded) return;
+        if (interviewEndedRef.current) return;
+        interviewEndedRef.current = true;
         setInterviewEnded(true);
         clearInterval(timerRef.current);
         speak("The interview is now complete. Thank you for your time. Your report is being generated.", () => {
@@ -149,6 +190,32 @@ const InterviewRoom = ({ profile, onFinish }) => {
             startListening(); // Resume listening for the actual answer
         });
     };
+
+    if (cameraPermission === 'checking') {
+        return (
+            <div className="min-h-screen flex flex-col items-center justify-center p-8 text-center space-y-6">
+                <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-primary"></div>
+                <h2 className="text-2xl font-bold">Checking Camera & Microphone...</h2>
+                <p className="text-text-muted">Please look into the camera to begin.</p>
+            </div>
+        );
+    }
+
+    if (cameraPermission === 'denied') {
+        return (
+            <div className="min-h-screen flex flex-col items-center justify-center p-8 text-center space-y-6">
+                <ShieldCheck size={64} className="text-red-500" />
+                <h2 className="text-3xl font-bold text-red-400">Camera Access Required</h2>
+                <p className="text-xl text-text-muted max-w-lg">
+                    This AI Interview requires camera and microphone access to evaluate your performance appropriately.
+                    Please enable permissions in your browser settings and refresh the page.
+                </p>
+                <button onClick={() => window.location.reload()} className="btn-primary bg-primary hover:bg-primary/80">
+                    Try Again
+                </button>
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">

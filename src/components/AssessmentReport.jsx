@@ -1,4 +1,4 @@
-import { Trophy, Target, AlertTriangle, TrendingUp, Calendar, Download } from 'lucide-react';
+import { Trophy, Target, AlertTriangle, TrendingUp, Calendar, Download, BookOpen, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { exportToPDF } from '../logic/ReportExporter';
 
@@ -42,6 +42,8 @@ const AssessmentReport = ({ report }) => {
                         { icon: <Target />, label: 'Technical Accuracy', value: report.technical },
                         { icon: <TrendingUp />, label: 'Communication', value: report.communication },
                         { icon: <AlertTriangle />, label: 'Confidence', value: report.confidence },
+                        { icon: <MessageCircle />, label: 'Fluency', value: report.fluency },
+                        { icon: <BookOpen />, label: 'Vocabulary', value: report.vocabulary },
                     ].map((stat, i) => (
                         <div key={i} className="glass-card p-6 flex flex-col items-center gap-4">
                             <div className="p-3 bg-primary/10 rounded-xl text-primary">{stat.icon}</div>

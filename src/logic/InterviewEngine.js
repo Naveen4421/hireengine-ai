@@ -1,3 +1,5 @@
+import { franc } from 'franc-min';
+
 export const INTERVIEW_QUESTIONS = {
     CSE: {
         Technical: [
@@ -82,7 +84,37 @@ export class InterviewManager {
     evaluateResponse(response, duration) {
         const q = this.lastQuestion;
         const responseLower = response.toLowerCase();
-        const wordCount = response.split(' ').filter(w => w.length > 0).length;
+        const words = response.split(' ').filter(w => w.length > 0);
+        const wordCount = words.length;
+
+        // 0. Language Detection (Relaxed)
+        // Franc expects 3 letter codes. 'eng' is English.
+        let isEnglish = true;
+        let languagePenalty = 0;
+
+        if (wordCount > 5) {
+            const detectedLang = franc(response);
+            // If safely detected as NOT English and NOT Undetermined
+            if (detectedLang !== 'eng' && detectedLang !== 'und') {
+                // Check for minimal English keywords to be lenient
+                const commonEnglishWords = ['the', 'is', 'and', 'to', 'of', 'in', 'it', 'that', 'you', 'i', 'a', 'my'];
+                const hasEnglishStopWords = commonEnglishWords.some(w => responseLower.includes(w));
+
+                // If no common English words found at all, assume non-English
+                if (!hasEnglishStopWords) {
+                    isEnglish = false;
+                }
+            }
+        }
+
+        // Instead of zeroing out, we apply a penalty if primarily non-English but maybe some English detected (or false positive)
+        // If strictly NO English words found (isEnglish = false), we still allow technical scoring if keywords match, but penalize fluency heavily.
+        if (!isEnglish) {
+            languagePenalty = 5; // Heavy penalty on fluency/communication
+            if (!this.feedback.improvements.includes("answer in English")) {
+                this.feedback.improvements.push("Please try to answer in English.");
+            }
+        }
 
         // 1. Technical Accuracy (Keyword Match)
         let matchedKeywords = 0;
@@ -93,7 +125,7 @@ export class InterviewManager {
         }
 
         // Score: % of keywords matched (capped at 10)
-        let contentScore;
+        let contentScore = 0;
         if (q.keywords && q.keywords.length > 0) {
             contentScore = Math.min(10, Math.ceil((matchedKeywords / q.keywords.length) * 10));
             // Penalty for very short answers even if keywords match (e.g. simply listing them)
@@ -103,6 +135,7 @@ export class InterviewManager {
                 contentScore += 2;
             }
         } else {
+            // Fallback if no keywords defined
             contentScore = Math.min(10, Math.floor(wordCount / 10));
         }
 
@@ -120,11 +153,36 @@ export class InterviewManager {
         // Penalize fluency for very short answers (lack of elaboration)
         if (wordCount < 10) fluencyScore = Math.min(fluencyScore, 4);
 
+        // Apply Language Penalty
+        fluencyScore = Math.max(1, fluencyScore - languagePenalty);
+
+        // 4. Vocabulary (Complexity check)
+        // Count unique words > 6 chars
+        let vocabularyScore = 5; // Default average
+        if (wordCount > 0) {
+            const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')));
+            const complexWords = [...uniqueWords].filter(w => w.length > 5).length;
+            vocabularyScore = Math.min(10, Math.floor((complexWords / wordCount) * 20));
+
+            if (wordCount < 10) vocabularyScore = Math.min(vocabularyScore, 3);
+            if (wordCount > 20 && vocabularyScore < 4) vocabularyScore = 5;
+        } else {
+            vocabularyScore = 1;
+            fluencyScore = 1;
+            contentScore = 1;
+            confidenceScore = 1;
+        }
+
+        // Apply Language Penalty to Vocab too
+        vocabularyScore = Math.max(1, vocabularyScore - (languagePenalty / 2));
+
+
         let score = {
             questionId: q.id,
             content: contentScore,
             confidence: Math.max(1, confidenceScore),
             fluency: Math.max(1, fluencyScore),
+            vocabulary: Math.max(1, vocabularyScore),
             matchedKeywords: matchedKeywords
         };
 
@@ -145,6 +203,12 @@ export class InterviewManager {
             }
         }
 
+        if (vocabularyScore < 5 && wordCount > 20) {
+            if (!this.feedback.improvements.includes("enhance vocabulary")) {
+                this.feedback.improvements.push("Try to use more professional and technical vocabulary.");
+            }
+        }
+
         this.scores.push(score);
         return score;
     }
@@ -155,11 +219,18 @@ export class InterviewManager {
             return (this.scores.reduce((acc, s) => acc + s[key], 0) / this.scores.length).toFixed(1);
         };
 
-        const technicalScore = parseFloat(avg('content'));
-        const communicationScore = parseFloat(avg('fluency'));
-        const confidenceScore = parseFloat(avg('confidence'));
+        // ParseFloat handles strings, but we need to ensure numbers for NaN safety checks
+        let technicalScore = parseFloat(avg('content')) || 0;
+        let fluencyScore = parseFloat(avg('fluency')) || 0;
+        let vocabularyScore = parseFloat(avg('vocabulary')) || 0;
+        let confidenceScore = parseFloat(avg('confidence')) || 0;
 
-        const totalScore = Math.floor(((technicalScore + communicationScore + confidenceScore) / 3) * 10);
+        // Communication is now average of Fluency and Vocabulary
+        let communicationScore = parseFloat(((fluencyScore + vocabularyScore) / 2).toFixed(1));
+        if (isNaN(communicationScore)) communicationScore = 0;
+
+        let totalScore = Math.floor(((technicalScore + communicationScore + confidenceScore) / 3) * 10);
+        if (isNaN(totalScore)) totalScore = 0;
 
         // Dedupe feedback
         const uniqueStrengths = [...new Set(this.feedback.strengths)];
@@ -167,12 +238,14 @@ export class InterviewManager {
 
         // Fallback feedback if empty
         if (uniqueStrengths.length === 0) uniqueStrengths.push("Attempted all questions.");
-        if (uniqueImprovements.length === 0) uniqueImprovements.push("Continue practicing to maintain this level.");
+        if (uniqueImprovements.length === 0) uniqueImprovements.push("Contribute more to technical discussions.");
 
         return {
             overall: totalScore,
             technical: technicalScore,
             communication: communicationScore,
+            fluency: fluencyScore,
+            vocabulary: vocabularyScore,
             confidence: confidenceScore,
             readiness: totalScore > 75 ? "Ready" : totalScore > 50 ? "Partially Ready" : "Not Ready",
             strengths: uniqueStrengths.slice(0, 3), // Top 3
