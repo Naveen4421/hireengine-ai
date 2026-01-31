@@ -4,12 +4,25 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { InterviewManager } from '../logic/InterviewEngine';
 
 const InterviewRoom = ({ profile, onFinish }) => {
+    if (!profile) {
+        return (
+            <div className="h-screen w-full flex items-center justify-center bg-[#020610] text-white">
+                <div className="text-center">
+                    <p className="text-xl font-bold mb-4">Interview Profile Missing</p>
+                    <button onClick={() => window.location.reload()} className="bg-blue-600 px-6 py-2 rounded-lg">Return to Home</button>
+                </div>
+            </div>
+        );
+    }
     const [manager] = useState(new InterviewManager(profile));
     const [currentQuestion, setCurrentQuestion] = useState(null);
     const [isListening, setIsListening] = useState(false);
     const [transcript, setTranscript] = useState('');
-    const [timeLeft, setTimeLeft] = useState(5 * 60); // 5 Minutes
+    const [timeLeft, setTimeLeft] = useState(300); // 5 Minutes Total
     const [isThinking, setIsThinking] = useState(false); // AI State
+    const [cameraActive, setCameraActive] = useState(false);
+    const [showCameraPopup, setShowCameraPopup] = useState(false);
+    const [tabWarning, setTabWarning] = useState(false);
 
     // Refs
     const videoRef = useRef(null);
@@ -17,7 +30,8 @@ const InterviewRoom = ({ profile, onFinish }) => {
     const timerRef = useRef(null);
     const startTimeRef = useRef(null);
     const isMountedRef = useRef(true);
-    const isListeningRef = useRef(false); // Fix for stale closure
+    const isListeningRef = useRef(false);
+    const recognitionInstanceRef = useRef(null);
     const silenceTimerRef = useRef(null);
 
     // Sync ref
@@ -25,78 +39,138 @@ const InterviewRoom = ({ profile, onFinish }) => {
         isListeningRef.current = isListening;
     }, [isListening]);
 
-    // 1. Initialization Effect (Runs ONCE)
+    // 1. Initialization Effect
     useEffect(() => {
         isMountedRef.current = true;
 
+        const handleVisibility = () => {
+            if (document.hidden && isMountedRef.current) {
+                setTabWarning(true);
+                setTimeout(() => setTabWarning(false), 5000);
+                console.warn("Tab switch detected!");
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibility);
+
         // Camera Setup
-        navigator.mediaDevices.getUserMedia({ video: true, audio: true })
-            .then(stream => {
-                if (videoRef.current) videoRef.current.srcObject = stream;
+        const setupCamera = async () => {
+            console.log("Requesting camera and microphone access...");
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                console.error("MediaDevices API not supported in this browser.");
+                setShowCameraPopup(true);
+                return;
+            }
+
+            try {
+                const constraints = {
+                    video: {
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 },
+                        facingMode: "user"
+                    },
+                    audio: true
+                };
+
+                const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                console.log("Camera access granted.");
+
+                if (videoRef.current) {
+                    videoRef.current.srcObject = stream;
+                    // Force play
+                    await videoRef.current.play().catch(e => console.error("Video play failed:", e));
+                }
+
+                setCameraActive(true);
+                setShowCameraPopup(false);
+
                 // Start Interview once camera is ready
                 speak(manager.getGreeting(), () => {
                     handleNextQuestion();
                     startTimer();
                 });
-            })
-            .catch(err => console.error("Camera denied:", err));
+            } catch (err) {
+                console.error("Media Access Error:", err.name, err.message);
+                setCameraActive(false);
+                setShowCameraPopup(true);
+
+                // Specific feedback for Admin/User
+                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+                    alert("Camera/Mic access denied. Please enable permissions in your browser settings (click the lock icon in the URL bar).");
+                } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
+                    alert("No camera or microphone detected. Please plug in a device to proceed.");
+                }
+            }
+        };
+
+        setupCamera();
 
         return () => {
             isMountedRef.current = false;
+            document.removeEventListener('visibilitychange', handleVisibility);
             window.speechSynthesis.cancel();
             if (timerRef.current) clearInterval(timerRef.current);
             if (recognitionRef.current) recognitionRef.current.stop();
             if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
         };
-    }, []); // Empty dependency array ensures this runs strictly ONCE
+    }, []);
 
-    // 2. Speech Recognition Effect
-    useEffect(() => {
+    // 2. Continuous Recognition Management
+    const initRecognition = () => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) return;
-
-        if (!recognitionRef.current) {
-            const recognition = new SpeechRecognition();
-            recognition.continuous = true;
-            recognition.interimResults = true;
-            recognition.lang = 'en-US';
-
-            recognition.onresult = (event) => {
-                const text = Array.from(event.results)
-                    .map(result => result[0].transcript)
-                    .join('');
-                setTranscript(text);
-
-            };
-
-            recognition.onerror = (event) => {
-                if (event.error !== 'no-speech') {
-                    console.error("Speech error", event.error);
-                }
-            };
-
-            recognition.onend = () => {
-                // Check REF, not state, to avoid stale closure
-                if (isListeningRef.current && isMountedRef.current) {
-                    console.log("Mic stopped unexpectedly, restarting...");
-                    try { recognition.start(); } catch (e) { }
-                }
-            };
-
-            recognitionRef.current = recognition;
+        if (!SpeechRecognition) {
+            console.error("Speech Recognition not supported in this browser.");
+            return null;
         }
-    }, []); // Run once to setup
+
+        const recognition = new SpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onresult = (event) => {
+            const currentText = Array.from(event.results)
+                .map(result => result[0].transcript)
+                .join(' ');
+
+            if (isMountedRef.current) {
+                console.log("[Mic] Transcript update:", currentText);
+                setTranscript(currentText);
+            }
+        };
+
+        recognition.onerror = (event) => {
+            if (event.error === 'network') {
+                console.error("Speech recognition network error.");
+            }
+            if (event.error === 'not-allowed') {
+                setCameraActive(false);
+                setShowCameraPopup(true);
+            }
+        };
+
+        recognition.onend = () => {
+            if (isListeningRef.current && isMountedRef.current) {
+                console.log("Mic session ended, restarting for continuity...");
+                try { recognition.start(); } catch (e) { }
+            }
+        };
+
+        return recognition;
+    };
+
+    useEffect(() => {
+        recognitionInstanceRef.current = initRecognition();
+    }, []);
 
     const startTimer = () => {
-        if (timerRef.current) clearInterval(timerRef.current);
-        setTimeLeft(300); // Reset to 5 minutes per question
+        if (timerRef.current) return; // Don't restart if already running
         timerRef.current = setInterval(() => {
             setTimeLeft(prev => {
                 if (prev <= 1) {
                     clearInterval(timerRef.current);
-                    // Time up for this question -> Auto submit or move next?
-                    // For now, let's auto-submit what we have or skip
-                    stopListeningAndSubmit();
+                    endInterview("Time Limit Reached");
                     return 0;
                 }
                 return prev - 1;
@@ -136,9 +210,12 @@ const InterviewRoom = ({ profile, onFinish }) => {
         utterance.pitch = 1.0;
 
         utterance.onstart = () => {
-            // Ensure we are NOT listening while AI speaks to avoid self-captioning
-            if (recognitionRef.current) recognitionRef.current.stop();
+            // Force stop mic while AI speaks
+            isListeningRef.current = false;
             setIsListening(false);
+            if (recognitionInstanceRef.current) {
+                try { recognitionInstanceRef.current.stop(); } catch (e) { }
+            }
         };
 
         utterance.onend = () => {
@@ -152,7 +229,6 @@ const InterviewRoom = ({ profile, onFinish }) => {
         if (q) {
             setCurrentQuestion(q);
             setTranscript('');
-            startTimer(); // Reset timer for new question
             speak(q.question, () => {
                 startListening();
             });
@@ -162,14 +238,19 @@ const InterviewRoom = ({ profile, onFinish }) => {
     };
 
     const startListening = () => {
+        console.log("Initializing Mic...");
+        setTranscript('');
         setIsListening(true);
+        isListeningRef.current = true;
         startTimeRef.current = Date.now();
-        // Small delay to ensure mic is clear
-        setTimeout(() => {
-            if (recognitionRef.current) {
-                try { recognitionRef.current.start(); } catch (e) { }
+
+        if (recognitionInstanceRef.current) {
+            try {
+                recognitionInstanceRef.current.start();
+            } catch (e) {
+                console.warn("Mic already active or starting...");
             }
-        }, 200);
+        }
     };
 
     // Silence Detection Effect
@@ -190,12 +271,12 @@ const InterviewRoom = ({ profile, onFinish }) => {
             return;
         }
 
-        // Standard Auto-Advance (10 seconds gap)
+        // Standard Auto-Advance (6 seconds gap)
         if (transcript.split(' ').length > 2) {
             silenceTimerRef.current = setTimeout(() => {
-                console.log("Silence detected (10s). Auto-submitting...");
+                console.log("Silence detected (6s). Auto-submitting...");
                 handleSubmitClick();
-            }, 10000); // 10s silence as requested
+            }, 6000); // 6s silence as requested
         }
 
         return () => {
@@ -205,11 +286,13 @@ const InterviewRoom = ({ profile, onFinish }) => {
 
     const stopListeningAndSubmit = () => {
         if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
-        if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
 
         setIsListening(false);
+        isListeningRef.current = false;
         setIsThinking(true);
-        if (recognitionRef.current) recognitionRef.current.stop();
+        if (recognitionInstanceRef.current) {
+            try { recognitionInstanceRef.current.stop(); } catch (e) { }
+        }
 
         // 1. Check for clarifications (e.g. "Am I audible?")
         const clarification = manager.getClarificationResponse(transcript);
@@ -243,6 +326,50 @@ const InterviewRoom = ({ profile, onFinish }) => {
     return (
         <div className="h-screen w-full bg-[#020610] overflow-hidden flex flex-col p-6 font-sans">
 
+            {/* Camera Enforcement Popup */}
+            <AnimatePresence>
+                {showCameraPopup && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-6 backdrop-blur-md"
+                    >
+                        <div className="bg-[#0A111F] p-10 rounded-[2rem] border border-blue-500/30 max-w-lg text-center shadow-2xl">
+                            <VideoOff size={64} className="text-red-500 mx-auto mb-6" />
+                            <h2 className="text-3xl font-black text-white mb-4">Camera Required</h2>
+                            <p className="text-slate-400 mb-8 leading-relaxed">
+                                To proceed with the interview, please enable your camera. This is required for a secure and monitored assessment environment.
+                            </p>
+                            <button
+                                onClick={() => window.location.reload()}
+                                className="bg-blue-600 hover:bg-blue-500 text-white px-10 py-4 rounded-xl font-bold transition-all shadow-lg hover:scale-105"
+                            >
+                                Grant Access & Refresh
+                            </button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* Tab Switching Warning */}
+            <AnimatePresence>
+                {tabWarning && (
+                    <motion.div
+                        initial={{ y: -100, opacity: 0 }}
+                        animate={{ y: 20, opacity: 1 }}
+                        exit={{ y: -100, opacity: 0 }}
+                        className="fixed top-0 left-1/2 -translate-x-1/2 z-[110] bg-amber-500 text-black px-8 py-4 rounded-2xl font-bold shadow-2xl flex items-center gap-3 border border-amber-400"
+                    >
+                        <AlertCircle size={24} />
+                        <div>
+                            <p className="text-sm">Warning: Tab switching detected!</p>
+                            <p className="text-[10px] opacity-80 uppercase tracking-widest">This incident has been logged for review.</p>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             {/* Header */}
             <header className="flex justify-between items-center mb-6 px-4 py-4 rounded-3xl bg-[#0A111F] border border-white/5">
                 <div className="flex items-center gap-3">
@@ -266,6 +393,7 @@ const InterviewRoom = ({ profile, onFinish }) => {
                             ref={videoRef}
                             autoPlay
                             muted
+                            playsInline
                             className="w-full h-full object-cover transform scale-x-[-1]"
                         />
 

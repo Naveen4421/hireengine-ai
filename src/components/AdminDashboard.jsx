@@ -1,84 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Search, User, LogOut, FileText, CheckCircle, Clock } from 'lucide-react';
-import { jsPDF } from 'jspdf';
 import { motion, AnimatePresence } from 'framer-motion';
+import { db } from '../logic/db';
+import { generateProfessionalPDF } from '../logic/ReportExporter';
 
 const AdminDashboard = ({ onLogout }) => {
     const [students, setStudents] = useState([]);
     const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
-        const storedData = JSON.parse(localStorage.getItem('interview_results') || '[]');
-        setStudents(storedData.reverse());
+        const loadData = async () => {
+            const storedData = await db.getAllReports();
+            setStudents(storedData.reverse());
+        };
+        loadData();
     }, []);
 
     const handleDownloadPDF = (student) => {
-        const doc = new jsPDF();
-
-        doc.setFillColor(10, 25, 47);
-        doc.rect(0, 0, 210, 40, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(22);
-        doc.text("Interview Assessment Report", 20, 25);
-
-        doc.setTextColor(0, 0, 0);
-        doc.setFontSize(14);
-        doc.text(`Name: ${student.profile.name}`, 20, 60);
-        doc.text(`USN: ${student.profile.usn}`, 20, 70);
-        doc.text(`Branch: ${student.profile.branch}`, 20, 80);
-        doc.text(`Semester: ${student.profile.semester}`, 20, 90);
-        doc.text(`Type: ${student.profile.type}`, 120, 60);
-        doc.text(`Date: ${new Date(student.timestamp).toLocaleDateString()}`, 120, 70);
-
-        doc.setFillColor(240, 240, 240);
-        doc.rect(20, 105, 170, 30, 'F');
-
-        doc.setFontSize(16);
-        doc.text("Final Score", 30, 125);
-        doc.setFontSize(24);
-        doc.setTextColor(16, 185, 129);
-        doc.text(`${student.report.overall}/10`, 150, 125);
-
-        // Detailed Breakdown
-        doc.setFontSize(14);
-        doc.setTextColor(0, 0, 0);
-        doc.text("Detailed Assessment", 20, 150);
-
-        doc.setLineWidth(0.5);
-        doc.line(20, 152, 190, 152);
-
-        let yPos = 160;
-
-        if (student.report.qa_log && student.report.qa_log.length > 0) {
-            student.report.qa_log.forEach((log, index) => {
-                if (yPos > 270) {
-                    doc.addPage();
-                    yPos = 20;
-                }
-
-                doc.setFontSize(10);
-                doc.setTextColor(100, 100, 100);
-                doc.text(`Q${index + 1}: ${log.question}`, 20, yPos);
-
-                yPos += 7;
-                doc.setFontSize(12);
-                doc.setTextColor(0, 0, 0);
-                // Truncate/Wrap answer logic if needed, simplify for now or use splitTextToSize
-                const splitAnswer = doc.splitTextToSize(log.answer || "No response", 170);
-                doc.text(splitAnswer, 20, yPos);
-
-                // Adjust Y based on answer length
-                yPos += (splitAnswer.length * 5) + 5;
-
-                doc.setFontSize(10);
-                doc.setTextColor(16, 185, 129); // Green
-                doc.text(`Score: ${log.score}/10`, 20, yPos);
-
-                yPos += 10;
-            });
-        }
-
-        doc.save(`${student.profile.name}_report.pdf`);
+        generateProfessionalPDF(student);
     };
 
     const filteredStudents = students.filter(s =>

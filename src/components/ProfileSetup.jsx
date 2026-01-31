@@ -2,20 +2,20 @@ import React, { useState } from 'react';
 import { ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const ProfileSetup = ({ onStart, onBack }) => {
+const ProfileSetup = ({ onStart, onBack, currentUser, existingProfile }) => {
     const [profile, setProfile] = useState({
-        name: '',
-        usn: '',
-        branch: '',
-        semester: '',
-        type: 'HR',
-        duration: '5'
+        name: existingProfile?.name || currentUser?.name || '',
+        usn: existingProfile?.usn || currentUser?.usn || '',
+        branch: existingProfile?.branch || currentUser?.branch || '',
+        semester: existingProfile?.semester || currentUser?.semester || '',
+        type: existingProfile?.type || 'HR',
+        duration: existingProfile?.duration || '5'
     });
     const [error, setError] = useState('');
 
     const handleStart = () => {
         if (!profile.name || !profile.branch || !profile.semester) {
-            setError('Please complete all execution fields.');
+            setError('Please complete all mandatory fields.');
             return;
         }
         onStart(profile);
@@ -50,9 +50,9 @@ const ProfileSetup = ({ onStart, onBack }) => {
                     {/* Title */}
                     <div className="text-center mb-10">
                         <h1 className="text-3xl font-bold text-white mb-2">
-                            Student <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Portal</span>
+                            Interview <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Prep</span>
                         </h1>
-                        <p className="text-slate-400 text-sm">Automated AI Assessment Room</p>
+                        <p className="text-slate-400 text-sm">Review your details before beginning</p>
                     </div>
 
                     {/* Form */}
@@ -63,20 +63,21 @@ const ProfileSetup = ({ onStart, onBack }) => {
                                 type="text"
                                 placeholder="Student Name"
                                 value={profile.name}
+                                readOnly={!!currentUser?.name}
                                 onChange={e => setProfile({ ...profile, name: e.target.value })}
-                                className="w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition-all hover:border-slate-700"
+                                className={`w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition-all ${!!currentUser?.name ? 'opacity-60 cursor-not-allowed' : 'hover:border-slate-700'}`}
                             />
                         </div>
 
-                        {/* Optional USN */}
                         <div className="space-y-2">
-                            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest pl-1">USN (Optional)</label>
+                            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest pl-1">USN</label>
                             <input
                                 type="text"
                                 placeholder="Enter USN"
                                 value={profile.usn}
+                                readOnly={!!currentUser?.usn}
                                 onChange={e => setProfile({ ...profile, usn: e.target.value })}
-                                className="w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 transition-all hover:border-slate-700"
+                                className={`w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 transition-all ${!!currentUser?.usn ? 'opacity-60 cursor-not-allowed' : 'hover:border-slate-700'}`}
                             />
                         </div>
 
@@ -85,20 +86,22 @@ const ProfileSetup = ({ onStart, onBack }) => {
                                 <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest pl-1">Branch</label>
                                 <input
                                     type="text"
-                                    placeholder="Select Branch"
+                                    placeholder="Branch"
                                     value={profile.branch}
+                                    readOnly={!!currentUser?.branch}
                                     onChange={e => setProfile({ ...profile, branch: e.target.value })}
-                                    className="w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 transition-all hover:border-slate-700"
+                                    className={`w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 transition-all ${!!currentUser?.branch ? 'opacity-60 cursor-not-allowed' : 'hover:border-slate-700'}`}
                                 />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest pl-1">Semester</label>
                                 <input
                                     type="text"
-                                    placeholder="Select"
+                                    placeholder="Sem"
                                     value={profile.semester}
+                                    readOnly={!!currentUser?.semester}
                                     onChange={e => setProfile({ ...profile, semester: e.target.value })}
-                                    className="w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 transition-all hover:border-slate-700"
+                                    className={`w-full bg-[#111A2B] border border-slate-800 rounded-xl px-4 py-3.5 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-blue-500/50 transition-all ${!!currentUser?.semester ? 'opacity-60 cursor-not-allowed' : 'hover:border-slate-700'}`}
                                 />
                             </div>
                         </div>
@@ -133,9 +136,9 @@ const ProfileSetup = ({ onStart, onBack }) => {
                     </div>
                 </div>
 
-                <div className="text-center mt-6">
+                <div className="text-center mt-6 flex flex-col gap-4">
                     <button onClick={onBack} className="text-slate-500 hover:text-white text-xs transition-colors">
-                        Return to Home
+                        Return to Portal
                     </button>
                 </div>
             </motion.div >

@@ -1,0 +1,90 @@
+{
+  "users": [
+    {
+      "id": "1769858342723",
+      "name": "pavan",
+      "email": "pavanshadow.pk@gmail.com",
+      "password": "123",
+      "usn": "1sv24mc001",
+      "branch": "MCA",
+      "semester": "8"
+    }
+  ],
+  "reports": [
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1sv23ad052",
+        "branch": "AI",
+        "semester": "6",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 3.9,
+        "technical": 1.2,
+        "fluency": 6.8,
+        "confidence": 4.6,
+        "communication": 6.8,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Improve knowledge on: relationship, value.",
+          "Improve knowledge on: strength, weakness.",
+          "Improve knowledge on: balance, boundaries."
+        ],
+        "suggestions": [
+          "Deepen your understanding of core concepts like relationship, value.",
+          "Try to use more industry-standard terminology in your explanations.",
+          "Practice speaking in a continuous flow. Try to minimize pauses between thoughts."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like relationship, value.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [
+          {
+            "question": "What is your approach to networking?",
+            "answer": "",
+            "score": "0.9"
+          },
+          {
+            "question": "What are your greatest strengths and weaknesses?",
+            "answer": "My Greatest friends are that I always own confidence whatever the work that assigned to me that I do with confidence and I would like to learn knife things as possible in every possible ways and my weakness are like I always like of I always like with inconsistency that I would really work on it like I always maintain consistency in the work that I do",
+            "score": "6.5"
+          },
+          {
+            "question": "How do you handle work-life balance?",
+            "answer": "",
+            "score": "2.7"
+          },
+          {
+            "question": "What motivates you to perform your best at work?",
+            "answer": "motivate a self talking whenever I need a motivation I never refer someone should give me Moti should motivate me that I always self talk or self improvement I will do and I always take it to help that to perform the best at my work this is how I motivate myself to do to give my best performance at assigned work",
+            "score": "6.7"
+          },
+          {
+            "question": "What are your hobbies outside of work/academics?",
+            "answer": "",
+            "score": "2.7"
+          }
+        ]
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-01-31T11:18:16.271Z",
+      "status": "Completed",
+      "id": 1769858296278
+    }
+  ]
+}
