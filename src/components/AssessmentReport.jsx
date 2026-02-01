@@ -48,18 +48,32 @@ const AssessmentReport = ({ record, onHome, autoDownload }) => {
                     <CheckCircle size={48} className="text-blue-500" />
                 </div>
 
-                <h1 className="text-4xl font-bold mb-2 text-white">Assessment Ready</h1>
+                <h1 className="text-4xl font-bold mb-2 text-white">
+                    {report.terminationReason ? "Assessment Terminated" : "Assessment Ready"}
+                </h1>
                 <p className="text-sm font-bold text-blue-400 uppercase tracking-[0.3em] mb-6">ShriTEK Innovations</p>
                 <p className="text-slate-400 mb-8 leading-relaxed">
-                    Hello <span className="text-white font-bold">{record.profile.name}</span>, your results are processed. <br />
-                    Download the professional PDF for a full breakdown.
+                    {report.terminationReason ? (
+                        <span className="text-red-500 font-bold text-lg">{report.terminationReason}</span>
+                    ) : (
+                        <>
+                            Hello <span className="text-white font-bold">{record.profile.name}</span>, your results are processed. <br />
+                            Download the professional PDF for a full breakdown.
+                        </>
+                    )}
                 </p>
 
                 <div className="mb-10 p-6 bg-white/5 rounded-2xl border border-white/5">
                     <p className="text-sm uppercase tracking-widest text-slate-500 mb-2">Technical Index</p>
-                    <div className="text-6xl font-black text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-                        {report.overall}<span className="text-2xl text-slate-500 font-normal">/10</span>
-                    </div>
+                    {report.terminationReason ? (
+                        <div className="text-5xl font-black text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                            FAIL
+                        </div>
+                    ) : (
+                        <div className="text-6xl font-black text-blue-500 drop-shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                            {report.overall}<span className="text-2xl text-slate-500 font-normal">/10</span>
+                        </div>
+                    )}
                 </div>
 
                 {report.detailedFeedback && (

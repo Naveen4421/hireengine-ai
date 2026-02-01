@@ -8,6 +8,15 @@
       "usn": "1sv24mc001",
       "branch": "MCA",
       "semester": "8"
+    },
+    {
+      "id": "1769929110055",
+      "name": "Naveen S",
+      "email": "navi25231@gmail.com",
+      "password": "4421",
+      "usn": "1SV23AD032",
+      "branch": "AI&DS",
+      "semester": "6TH"
     }
   ],
   "reports": [
@@ -85,6 +94,167 @@
       "timestamp": "2026-01-31T11:18:16.271Z",
       "status": "Completed",
       "id": 1769858296278
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 4.4,
+        "technical": 0,
+        "fluency": 7.8,
+        "confidence": 7,
+        "communication": 7.8,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Improve knowledge on: career, growth.",
+          "Improve knowledge on: drive, growth."
+        ],
+        "suggestions": [
+          "Deepen your understanding of core concepts like career, growth.",
+          "Try to use more industry-standard terminology in your explanations.",
+          "Excellent clarity and pace. You communicate complex ideas effectively."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like career, growth.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Excellent clarity and pace. You communicate complex ideas effectively."
+          ],
+          "behavioral": [
+            "Professional and confident demeanor. This will serve you well in real-world interviews."
+          ]
+        },
+        "qa_log": [
+          {
+            "question": "Where do you see yourself in five years?",
+            "answer": "Currently I'm working on artificial density and data science as a branch and I'm now currently working on a project about DevOps engineering, so that's why I'm looking forward in a five years. Uh, be a best job engineer in the India?",
+            "score": "4.3"
+          },
+          {
+            "question": "How do you handle competitive environments?",
+            "answer": "Comparative informants I will handle by the thinking about the technology part I am working on and I would like to challenge myself to competitive environment to be more flexible person to work on a competitive and I am capable of doing. Pressure work in any environment.",
+            "score": "4.5"
+          }
+        ]
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-01T07:04:39.681Z",
+      "status": "Completed",
+      "id": 1769929480016
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 4.4,
+        "technical": 0,
+        "fluency": 7.8,
+        "confidence": 7,
+        "communication": 7.8,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Improve knowledge on: career, growth.",
+          "Improve knowledge on: drive, growth."
+        ],
+        "suggestions": [
+          "Deepen your understanding of core concepts like career, growth.",
+          "Try to use more industry-standard terminology in your explanations.",
+          "Excellent clarity and pace. You communicate complex ideas effectively."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like career, growth.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Excellent clarity and pace. You communicate complex ideas effectively."
+          ],
+          "behavioral": [
+            "Professional and confident demeanor. This will serve you well in real-world interviews."
+          ]
+        },
+        "qa_log": [
+          {
+            "question": "Where do you see yourself in five years?",
+            "answer": "Currently I'm working on artificial density and data science as a branch and I'm now currently working on a project about DevOps engineering, so that's why I'm looking forward in a five years. Uh, be a best job engineer in the India?",
+            "score": "4.3"
+          },
+          {
+            "question": "How do you handle competitive environments?",
+            "answer": "Comparative informants I will handle by the thinking about the technology part I am working on and I would like to challenge myself to competitive environment to be more flexible person to work on a competitive and I am capable of doing. Pressure work in any environment.",
+            "score": "4.5"
+          }
+        ]
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-01T07:04:39.697Z",
+      "status": "Completed",
+      "id": 1769929480027
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like friends, describe.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-01T07:45:08.478Z",
+      "status": "Completed",
+      "id": 1769931912573
     }
   ]
 }

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Mic, MicOff, Video, VideoOff, Play, Square, Clock, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { InterviewManager } from '../logic/InterviewEngine';
+import { GazeTracker } from '../logic/GazeTracker';
+import GazeWarning from './GazeWarning';
 
 const InterviewRoom = ({ profile, onFinish }) => {
     if (!profile) {
@@ -23,6 +25,8 @@ const InterviewRoom = ({ profile, onFinish }) => {
     const [cameraActive, setCameraActive] = useState(false);
     const [showCameraPopup, setShowCameraPopup] = useState(false);
     const [tabWarning, setTabWarning] = useState(false);
+    const [gazeWarning, setGazeWarning] = useState(null);
+    const [debugData, setDebugData] = useState(null);
 
     // Refs
     const videoRef = useRef(null);
@@ -33,6 +37,7 @@ const InterviewRoom = ({ profile, onFinish }) => {
     const isListeningRef = useRef(false);
     const recognitionInstanceRef = useRef(null);
     const silenceTimerRef = useRef(null);
+    const gazeTrackerRef = useRef(null);
 
     // Sync ref
     useEffect(() => {
@@ -45,12 +50,13 @@ const InterviewRoom = ({ profile, onFinish }) => {
 
         const handleVisibility = () => {
             if (document.hidden && isMountedRef.current) {
-                setTabWarning(true);
-                setTimeout(() => setTabWarning(false), 5000);
-                console.warn("Tab switch detected!");
+                console.warn("Tab switch detected! Terminating interview...");
+                // Immediate termination
+                endInterview("Malpractice Detected: Tab Switching");
             }
         };
 
+        window.addEventListener('blur', handleVisibility); // Also catch blur (window focus loss)
         document.addEventListener('visibilitychange', handleVisibility);
 
         // Camera Setup
@@ -80,6 +86,12 @@ const InterviewRoom = ({ profile, onFinish }) => {
                     videoRef.current.srcObject = stream;
                     // Force play
                     await videoRef.current.play().catch(e => console.error("Video play failed:", e));
+
+                    // Initialize Gaze Tracker
+                    gazeTrackerRef.current = new GazeTracker(videoRef.current, (warning, data) => {
+                        setGazeWarning(warning);
+                        setDebugData(data);
+                    });
                 }
 
                 setCameraActive(true);
@@ -113,6 +125,7 @@ const InterviewRoom = ({ profile, onFinish }) => {
             if (timerRef.current) clearInterval(timerRef.current);
             if (recognitionRef.current) recognitionRef.current.stop();
             if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+            if (gazeTrackerRef.current) gazeTrackerRef.current.stop();
         };
     }, []);
 
@@ -315,8 +328,24 @@ const InterviewRoom = ({ profile, onFinish }) => {
     const endInterview = (reason) => {
         window.speechSynthesis.cancel(); // Stop talking immediately
         if (recognitionRef.current) recognitionRef.current.stop();
+
+        console.log(`Ending Interview. Reason: ${reason}`);
+
         // Save what we have
-        onFinish(manager.generateReport());
+        const finalReport = manager.generateReport();
+
+        // Inject Termination Reason and status
+        if (reason && (reason.includes("Tab Switching") || reason.includes("Malpractice") || reason.includes("Time Limit"))) {
+            // If malpractice, fail them hard
+            if (reason.includes("Malpractice")) {
+                finalReport.terminationReason = reason;
+                finalReport.status = "Terminated";
+                finalReport.overall = 0.0;
+                finalReport.suggestions = ["Interview terminated due to malpractice."];
+            }
+        }
+
+        onFinish(finalReport);
     };
 
     // Format time
@@ -325,6 +354,7 @@ const InterviewRoom = ({ profile, onFinish }) => {
 
     return (
         <div className="h-screen w-full bg-[#020610] overflow-hidden flex flex-col p-6 font-sans">
+            <GazeWarning warningType={gazeWarning} debugData={debugData} />
 
             {/* Camera Enforcement Popup */}
             <AnimatePresence>
