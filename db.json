@@ -17,6 +17,15 @@
       "usn": "1SV23AD032",
       "branch": "AI&DS",
       "semester": "6TH"
+    },
+    {
+      "id": "1770027403033",
+      "name": "sss",
+      "email": "abc@123",
+      "password": "123",
+      "usn": "123",
+      "branch": "cs",
+      "semester": "4"
     }
   ],
   "reports": [
@@ -255,6 +264,711 @@
       "timestamp": "2026-02-01T07:45:08.478Z",
       "status": "Completed",
       "id": 1769931912573
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like communicate, pivot.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-02T09:56:27.124Z",
+      "status": "Completed",
+      "id": 1770026187219
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like name, student.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-02T09:59:05.143Z",
+      "status": "Completed",
+      "id": 1770026345228
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like name, student.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-02T10:10:31.788Z",
+      "status": "Completed",
+      "id": 1770027031839
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Deepen your understanding of core concepts like unique, skills.",
+          "Try to use more industry-standard terminology in your explanations.",
+          "Practice speaking in a continuous flow. Try to minimize pauses between thoughts."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like unique, skills.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": []
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:16:57.149Z",
+      "status": "Completed",
+      "id": 1770027417177
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like career, growth.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:21:59.572Z",
+      "status": "Completed",
+      "id": 1770027719612
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like balance, boundaries.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:26:26.298Z",
+      "status": "Completed",
+      "id": 1770027986410
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like disagree, professional.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:29:06.557Z",
+      "status": "Completed",
+      "id": 1770028146610
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like drive, growth.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:29:39.745Z",
+      "status": "Completed",
+      "id": 1770028179820
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like recognition, private.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:30:51.930Z",
+      "status": "Completed",
+      "id": 1770028251994
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like respect, integrity.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:32:00.689Z",
+      "status": "Completed",
+      "id": 1770028320791
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like respect, integrity.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:32:00.704Z",
+      "status": "Completed",
+      "id": 1770028320797
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like customer, empathy.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:36:47.492Z",
+      "status": "Completed",
+      "id": 1770028607527
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Deepen your understanding of core concepts like analyze, plan.",
+          "Try to use more industry-standard terminology in your explanations.",
+          "Practice speaking in a continuous flow. Try to minimize pauses between thoughts."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like analyze, plan.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": []
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:42:02.938Z",
+      "status": "Completed",
+      "id": 1770028922971
+    },
+    {
+      "profile": {
+        "name": "Naveen S",
+        "usn": "1SV23AD032",
+        "branch": "AI&DS",
+        "semester": "6TH",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Interview terminated due to malpractice."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like culture, innovation.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": [],
+        "terminationReason": "Malpractice Detected: Tab Switching",
+        "status": "Terminated"
+      },
+      "studentEmail": "navi25231@gmail.com",
+      "timestamp": "2026-02-02T10:50:03.345Z",
+      "status": "Completed",
+      "id": 1770029403365
+    },
+    {
+      "profile": {
+        "name": "sss",
+        "usn": "123",
+        "branch": "cs",
+        "semester": "4",
+        "type": "HR",
+        "duration": "5"
+      },
+      "report": {
+        "overall": 0,
+        "technical": 0,
+        "fluency": 0,
+        "confidence": 0,
+        "communication": 0,
+        "strengths": [
+          "Good attempt at answering questions."
+        ],
+        "areasForImprovement": [
+          "Elaborate more on technical details."
+        ],
+        "suggestions": [
+          "Deepen your understanding of core concepts like shritek, innovations.",
+          "Try to use more industry-standard terminology in your explanations.",
+          "Practice speaking in a continuous flow. Try to minimize pauses between thoughts."
+        ],
+        "detailedFeedback": {
+          "technical": [
+            "Deepen your understanding of core concepts like shritek, innovations.",
+            "Try to use more industry-standard terminology in your explanations."
+          ],
+          "communication": [
+            "Practice speaking in a continuous flow. Try to minimize pauses between thoughts.",
+            "Record your own voice and listen for 'filler words' like 'actually' or 'basically'."
+          ],
+          "behavioral": [
+            "Confidence comes with practice. Try more mock sessions to get comfortable with the AI format.",
+            "Structure your answers using the STAR method (Situation, Task, Action, Result) for better impact."
+          ]
+        },
+        "qa_log": []
+      },
+      "studentEmail": "abc@123",
+      "timestamp": "2026-02-02T10:59:56.822Z",
+      "status": "Completed",
+      "id": 1770029996834
     }
   ]
 }

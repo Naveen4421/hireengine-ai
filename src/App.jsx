@@ -134,7 +134,7 @@ function App() {
     };
 
     setCurrentRecord(fullRecord);
-    setAutoDownload(true);
+    setAutoDownload(false);
     setView('report');
 
     // Background save to avoid freezing UI
