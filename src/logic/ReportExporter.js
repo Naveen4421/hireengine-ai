@@ -13,7 +13,7 @@ export const generateProfessionalPDF = (record) => {
     doc.rect(0, 0, 210, 40, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(22);
-    doc.text("ShriTEK Innovations", 20, 20);
+    doc.text("HireEngine AI", 20, 20);
     doc.setFontSize(14);
     doc.text("Professional Mock Assessment Report", 20, 30);
 
@@ -112,9 +112,9 @@ export const generateProfessionalPDF = (record) => {
     // 6. Footer on last page
     doc.setFontSize(8);
     doc.setTextColor(150, 150, 150);
-    doc.text(`© 2026 ShriTEK Innovations Assessment Portfolio - Generated on ${new Date().toLocaleString()}`, 20, 285);
+    doc.text(`© 2026 HireEngine AI Assessment Portfolio - Generated on ${new Date().toLocaleString()}`, 20, 285);
 
-    doc.save(`${student.profile.name || 'Student'}_ShriTEK_Assessment.pdf`);
+    doc.save(`${student.profile.name || 'Student'}_HireEngine_Assessment.pdf`);
 };
 
 // Keeping original export for backward compatibility during transition if needed

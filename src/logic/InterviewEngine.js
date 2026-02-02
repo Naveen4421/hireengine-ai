@@ -1,4 +1,4 @@
-// Core AI Interview Logic for ShriTEK Innovations
+// Core AI Interview Logic for HireEngine AI
 
 // Predefined Question Banks for Offline Use
 export const QUESTION_BANKS = {
@@ -15,7 +15,7 @@ export const QUESTION_BANKS = {
         { id: 'hr_10', question: "Do you have any questions for us?", keywords: ["role", "culture", "technology", "team", "opportunity"] },
         { id: 'hr_11', question: "What motivates you to perform your best at work?", keywords: ["motivation", "drive", "passion", "recognition", "learning", "challenge"] },
         { id: 'hr_12', question: "How do you handle feedback and criticism?", keywords: ["feedback", "criticism", "improve", "listen", "professional", "learned"] },
-        { id: 'hr_13', question: "What do you know about ShriTEK Innovations?", keywords: ["shritek", "innovations", "company", "services", "vision", "values"] },
+        { id: 'hr_13', question: "What do you know about HireEngine AI?", keywords: ["hireengine", "ai", "company", "services", "vision", "values"] },
         { id: 'hr_14', question: "Can you describe a time you failed and how you handled it?", keywords: ["failure", "learned", "resilience", "rectify", "mistake"] },
         { id: 'hr_15', question: "How do you stay organized and manage your time?", keywords: ["organized", "time management", "prioritize", "tools", "schedule"] },
         { id: 'hr_16', question: "What kind of work environment do you thrive in?", keywords: ["environment", "culture", "team", "collaborative", "flexible", "structured"] },
@@ -132,7 +132,7 @@ export class InterviewManager {
     }
 
     getGreeting() {
-        return `Hello ${this.profile.name}. Welcome to the ShriTEK Innovations ${this.profile.type} mock assessment. I will be your AI assessor. We have 5 minutes for this session. Please answer concisely and clearly.`;
+        return `Hello ${this.profile.name}. Welcome to the HireEngine AI ${this.profile.type} mock assessment. I will be your AI assessor. We have 5 minutes for this session. Please answer concisely and clearly.`;
     }
 
     getNextQuestion() {
@@ -228,14 +228,24 @@ export class InterviewManager {
             total: totalQScore
         };
 
-        this.scores.push(finalizedScore);
-
-        // Log for Admin
-        this.qaLog.push({
-            question: q.question,
-            answer: response,
-            score: totalQScore.toFixed(1)
-        });
+        // Check if we are re-evaluating the current question
+        if (this.scores.length === this.currentStep) {
+            // Overwrite the last score and log if this is a retry
+            this.scores[this.scores.length - 1] = finalizedScore;
+            this.qaLog[this.qaLog.length - 1] = {
+                question: q.question,
+                answer: response,
+                score: totalQScore.toFixed(1)
+            };
+        } else {
+            // Normal first-time evaluation
+            this.scores.push(finalizedScore);
+            this.qaLog.push({
+                question: q.question,
+                answer: response,
+                score: totalQScore.toFixed(1)
+            });
+        }
 
         // Generate Feedback
         if (totalQScore > 7) {

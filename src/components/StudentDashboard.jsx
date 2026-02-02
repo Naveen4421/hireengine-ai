@@ -86,7 +86,7 @@ const StudentDashboard = ({ onBack, currentUser, onViewReport }) => {
                         <h1 className="text-3xl font-black text-white flex items-center gap-3">
                             <LayoutDashboard className="text-blue-500" /> Student Progress
                         </h1>
-                        <p className="text-slate-400 text-sm mt-1">ShriTEK Innovations Assessment Portfolio</p>
+                        <p className="text-slate-400 text-sm mt-1">HireEngine AI Assessment Portfolio</p>
                     </div>
 
                     <div className="flex flex-col items-end gap-3">

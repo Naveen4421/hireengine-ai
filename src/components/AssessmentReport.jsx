@@ -41,7 +41,7 @@ const AssessmentReport = ({ record, onHome, autoDownload }) => {
             >
                 {/* Branding inside the card for PDF */}
                 <div className="absolute top-8 right-8 text-[8px] font-black text-slate-700 uppercase tracking-widest">
-                    ShriTEK Official Assessment
+                    HireEngine AI Official Assessment
                 </div>
 
                 <div className="w-24 h-24 mx-auto mb-6 bg-blue-500/10 rounded-full flex items-center justify-center border border-blue-500/30">
@@ -51,7 +51,7 @@ const AssessmentReport = ({ record, onHome, autoDownload }) => {
                 <h1 className="text-4xl font-bold mb-2 text-white">
                     {report.terminationReason ? "Assessment Terminated" : "Assessment Ready"}
                 </h1>
-                <p className="text-sm font-bold text-blue-400 uppercase tracking-[0.3em] mb-6">ShriTEK Innovations</p>
+                <p className="text-sm font-bold text-blue-400 uppercase tracking-[0.3em] mb-6">HireEngine AI</p>
                 <p className="text-slate-400 mb-8 leading-relaxed">
                     {report.terminationReason ? (
                         <span className="text-red-500 font-bold text-lg">{report.terminationReason}</span>

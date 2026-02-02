@@ -94,7 +94,7 @@ const StudentPortal = ({ currentUser, onStartInterview, onViewDashboard, onLogou
             </div>
 
             <div className="absolute bottom-6 text-slate-600 text-[10px] font-bold uppercase tracking-[0.2em]">
-                ShriTEK Innovations Assessment Environment
+                HireEngine AI Assessment Environment
             </div>
         </div>
     );
