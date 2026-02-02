@@ -29,6 +29,9 @@ const InterviewRoom = ({ profile, onFinish }) => {
     const [debugData, setDebugData] = useState(null);
     const [isInitializing, setIsInitializing] = useState(true);
     const [initStatus, setInitStatus] = useState("Initializing camera...");
+    const [retryCount, setRetryCount] = useState(0);
+    const [accumulatedTranscript, setAccumulatedTranscript] = useState('');
+    const [isWaitingPrompt, setIsWaitingPrompt] = useState(false);
 
     // Refs
     const videoRef = useRef(null);
@@ -299,6 +302,8 @@ const InterviewRoom = ({ profile, onFinish }) => {
 
     const handleNextQuestion = () => {
         const q = manager.getNextQuestion();
+        setRetryCount(0);
+        setAccumulatedTranscript('');
         if (q) {
             setCurrentQuestion(q);
             setTranscript('');
@@ -361,10 +366,21 @@ const InterviewRoom = ({ profile, onFinish }) => {
 
         // Standard Auto-Advance (6 seconds gap)
         if (transcript.split(' ').length > 2) {
+            // Show "Waiting" prompt after 3 seconds of silence
+            const waitingTimer = setTimeout(() => {
+                setIsWaitingPrompt(true);
+            }, 3000);
+
             silenceTimerRef.current = setTimeout(() => {
-                console.log("Silence detected (3s). Auto-submitting...");
+                console.log("Silence detected (6s). Auto-submitting...");
                 handleSubmitClick();
-            }, 3000); // Reduced to 3s for better pacing
+            }, 6000);
+
+            return () => {
+                clearTimeout(waitingTimer);
+                setIsWaitingPrompt(false);
+                if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+            };
         }
 
         return () => {
@@ -396,7 +412,25 @@ const InterviewRoom = ({ profile, onFinish }) => {
 
         // 2. Normal Handling - Evaluate and Finish Question
         const duration = Date.now() - (startTimeRef.current || Date.now());
-        manager.evaluateResponse(transcript, duration);
+        const fullTranscript = accumulatedTranscript
+            ? `${accumulatedTranscript} ${transcript}`
+            : transcript;
+
+        const finalizedScore = manager.evaluateResponse(fullTranscript, duration);
+
+        // Interactive Logic: Check if score is satisfactory (e.g., < 4.5) and retryCount < 1
+        if (finalizedScore.total < 4.5 && retryCount < 1 && transcript.trim().length > 0) {
+            setRetryCount(prev => prev + 1);
+            setAccumulatedTranscript(fullTranscript);
+            setTranscript('');
+            setIsThinking(false);
+
+            speak("Take your time. That answer was a bit brief. Could you please elaborate more on this topic?", () => {
+                startListening();
+            });
+            return;
+        }
+
         setTimeout(handleNextQuestion, 500); // Faster transition
     };
 
@@ -580,6 +614,19 @@ const InterviewRoom = ({ profile, onFinish }) => {
                                         <p className="text-white text-lg md:text-2xl font-medium leading-relaxed text-left">
                                             {transcript || <span className="text-slate-500 italic">Listening... speak clearly</span>}
                                         </p>
+                                        <AnimatePresence>
+                                            {isWaitingPrompt && (
+                                                <motion.div
+                                                    initial={{ opacity: 0, height: 0 }}
+                                                    animate={{ opacity: 1, height: 'auto' }}
+                                                    exit={{ opacity: 0, height: 0 }}
+                                                    className="mt-2 text-blue-400 text-xs font-bold uppercase tracking-[0.2em] border-t border-white/5 pt-2 flex items-center gap-2"
+                                                >
+                                                    <div className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse" />
+                                                    AI is waiting for your conclusion...
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -616,11 +663,11 @@ const InterviewRoom = ({ profile, onFinish }) => {
                             <button
                                 onClick={handleSubmitClick}
                                 className={`px-10 py-4 rounded-xl font-bold text-base transition-all flex items-center gap-3 shadow-lg hover:scale-105 active:scale-95 ${isListening
-                                    ? "bg-emerald-500 hover:bg-emerald-400 text-black"
+                                    ? "bg-blue-600 hover:bg-blue-500 text-white"
                                     : "bg-slate-700 text-slate-300 hover:bg-slate-600"
                                     }`}
                             >
-                                {isListening ? "Next Question" : "Next Question"} <span className="text-xl">→</span>
+                                {isListening ? (isWaitingPrompt ? "Complete Answer" : "Submit Answer") : "Next Question"} <span className="text-xl">→</span>
                             </button>
                         </div>
                     </div>
@@ -632,7 +679,7 @@ const InterviewRoom = ({ profile, onFinish }) => {
                     {/* Platform Card */}
                     <div className="bg-[#0A111F] rounded-[2rem] p-8 border border-white/5">
                         <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Platform</div>
-                        <h2 className="text-2xl font-black text-white">ShriTEK Assessment</h2>
+                        <h2 className="text-2xl font-black text-white">HireEngine AI Assessment</h2>
                     </div>
 
                     {/* Student Info */}

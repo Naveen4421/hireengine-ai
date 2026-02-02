@@ -60,7 +60,7 @@ const StudentLogin = ({ onLogin, onBack }) => {
                     <h2 className="text-3xl font-black text-white mb-2">
                         {mode === 'login' ? 'Welcome Back' : 'Create Account'}
                     </h2>
-                    <p className="text-blue-400 font-bold uppercase tracking-[0.2em] text-[10px]">ShriTEK Innovations</p>
+                    <p className="text-blue-400 font-bold uppercase tracking-[0.2em] text-[10px]">HireEngine AI</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-6">

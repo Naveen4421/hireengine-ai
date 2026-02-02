@@ -14,7 +14,7 @@ import { db } from './logic/db';
 // 1. Separate Static Layout Components
 const Footer = () => (
   <div className="absolute bottom-6 text-slate-600 text-[10px] font-bold uppercase tracking-[0.2em] w-full text-center">
-    © 2026 ShriTEK Innovations • AI Assessment Engine
+    © 2026 HireEngine AI • AI Assessment Engine
   </div>
 );
 
@@ -29,7 +29,7 @@ const LandingPage = ({ currentUser, onStart, onProgress, onAdmin }) => (
         className="mb-16"
       >
         <h1 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">
-          ShriTEK <span className="text-blue-500">Innovations</span>
+          HireEngine <span className="text-blue-500">AI</span>
         </h1>
         {currentUser && (
           <div className="mb-8 px-6 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest inline-block">
